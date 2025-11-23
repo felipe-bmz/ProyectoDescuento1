@@ -37,10 +37,10 @@ namespace ProyectoDescuento
                 return;
             }
 
-            // Validar precio numérico
-            if (!decimal.TryParse(txtPrecio.Text, out decimal precio) || precio <= 0)
+            // Validar precio numérico y mayor al mínimo razonable
+            if (!decimal.TryParse(txtPrecio.Text, out decimal precio) || precio < 1000)
             {
-                MessageBox.Show("Ingrese un precio válido (mayor que 0).");
+                MessageBox.Show("Ingrese un precio válido. Debe ser mayor a $10.000 COP.");
                 return;
             }
 
@@ -58,11 +58,14 @@ namespace ProyectoDescuento
             decimal descuento = producto.CalcularDescuento();
             decimal total = precio - descuento;
 
-            MessageBox.Show($"Producto: {producto.Nombre}\n" +
-                            $"Precio: {precio:C}\n" +
-                            $"Descuento aplicado: {descuento:C}\n" +
-                            $"Valor final: {total:C}");
+            MessageBox.Show(
+                $"Producto: {producto.Nombre}\n" +
+                $"Precio: {precio:C0}\n" +
+                $"Descuento aplicado: {descuento:C0}\n" +
+                $"Valor final: {total:C0}"
+            );
         }
+
 
         private void label1_Click(object sender, EventArgs e)
         {
